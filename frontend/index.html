@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailMind AI Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>MailMind AI</h1>
+            <button id="triggerBtn" class="trigger-btn">
+                <span id="triggerText">Trigger Poll Now</span>
+            </button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="glass-panel stat-card">
+                <h3>Total Processed</h3>
+                <div id="totalEmails" class="value">0</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <h3>Important Matches</h3>
+                <div id="importantEmails" class="value" style="color: var(--success)">0</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <h3>System Status</h3>
+                <div class="value" style="color: var(--accent); font-size: 1.2rem; margin-top: 0.8rem">Running Active</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="glass-panel">
+                <div class="controls">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search emails semantically (e.g., 'urgent hackathons')...">
+                    <select id="filterSelect" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="internship">Internships</option>
+                        <option value="job">Jobs</option>
+                        <option value="interview">Interviews</option>
+                        <option value="college_update">College</option>
+                        <option value="hackathon">Hackathon</option>
+                    </select>
+                </div>
+                
+                <div class="table-container">
+                    <table id="emailsTable">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Sender</th>
+                                <th>Receiver</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <h3 style="margin-bottom: 1rem; color: var(--text-secondary)">Category Distribution</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Details Modal -->
+    <div id="emailModal" class="modal">
+        <div class="modal-content glass-panel">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <div class="modal-body">
+                <h2 id="modalSubject">Subject</h2>
+                <div class="detail-row"><strong>From:</strong> <span id="modalSender"></span></div>
+                <div class="detail-row"><strong>Received By:</strong> <span id="modalReceiver"></span></div>
+                <div class="detail-row"><strong>Category:</strong> <span id="modalCategory"></span></div>
+                <div class="detail-row"><strong>Company:</strong> <span id="modalCompany"></span></div>
+                <div class="detail-row"><strong>Deadline:</strong> <span id="modalDeadline"></span></div>
+                <hr style="border-color: var(--glass-border); margin: 1rem 0;">
+                <div class="detail-row"><strong>Summary:</strong> <p id="modalSummary" style="margin-top: 0.5rem"></p></div>
+                
+                <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem">
+                    <button class="action-btn" id="modalArchiveBtn">Archive</button>
+                    <button class="action-btn delete" id="modalDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
